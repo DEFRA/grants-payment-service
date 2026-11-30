@@ -6,15 +6,12 @@ export const convictArrayAllowEmpty = {
     }
   },
   coerce: function (val) {
-    if (typeof val === 'string') {
-      if (val === '[]' || val === '') {
-        return []
-      }
-      return val.split(',').map((v) => v.trim())
+    if (typeof val !== 'string') {
+      throw new TypeError('Provided value must be a comma-separated string')
     }
-    if (Array.isArray(val)) {
-      return val
+    if (val.trim() === '') {
+      return []
     }
-    return val
+    return val.split(',').map((v) => v.trim())
   }
 }
