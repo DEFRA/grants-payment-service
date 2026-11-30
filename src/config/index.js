@@ -326,7 +326,7 @@ const config = convict({
     doc: 'Comma-separated list of action/scheme codes to disable processing for',
     format: 'array-allow-empty',
     nullable: true,
-    default: ['PA3'],
+    default: '',
     env: 'DISABLED_ACTION_CODES'
   }
 })
